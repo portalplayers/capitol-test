@@ -91,7 +91,7 @@ EVENTS = [
          long='Fridays &amp; Saturdays, November 13–14, 20–21 &amp; 27–28, 2026', time='7:30 PM (box office opens 6:30 PM)', title='Pen Pals',
          presenter='Portal Players Dramatic Society', img='img/pen-pals.jpg', thumb='',
          alt='Pen Pals Canadian premiere poster: two women writing letters, with airmail envelopes from Newark and Sheffield',
-         meta='Canadian premiere · By Michael Griffo · 7:30 PM · $30 per person, or included in the $79 Season Pass', price='All seats $30 per person · or $79 Season Pass', tix=THUNDERTIX + '/events/266891', tixvia='ThunderTix',
+         meta='Canadian premiere · By Michael Griffo · 7:30 PM · $30 per person', price='All seats $30 per person', tix=THUNDERTIX + '/events/266891', tixvia='ThunderTix',
          blurb=['<strong>Pen Pals</strong> by Michael Griffo: the <strong>Canadian premiere</strong>.',
                 'Pen Pals is the extraordinary story of two friends that unfolds over decades.',
                 "Bernie and Mags live in two different countries. They've never met, and yet they're best friends, because they've been pen pals for over fifty years. Since they were teenagers, they've shared every aspect of their lives with each other: the trivial bits, the most intimate details, all the happiness, all the heartache. They've told each other things they wouldn't dare tell another soul. Even though Bernie lives in New Jersey and Mags is from England, the women are closer to each other than anyone else in the world.",
@@ -129,7 +129,7 @@ EVENTS = [
          long='February 4, 5, 11, 12, 13, 18, 19 &amp; 20, 2027', long_html='February 4, 5, 11, 12, <span class="t-mat">13 (matinee &amp; evening)</span>, 18, 19 &amp; 20, 2027', time='7:30 PM evenings<span class="t-note">Saturday, February 13:<br>2:00 PM matinee <em>and</em> 7:30 PM evening</span>', title='The Golden Anniversaries',
          presenter='Portal Players Dramatic Society', img='img/season-pass.jpg', thumb='crop c2',
          alt='The Golden Anniversaries artwork: a cake topped with a gold 50',
-         meta='A comedy-drama about marriage, memory and long-term love · 7:30 PM, plus a <strong>2:00 PM matinee on Saturday, February 13</strong> (two shows that day) · $30 per person, or included in the $79 Season Pass', price='$30 per person · or $79 Season Pass', tix=THUNDERTIX + '/events/266892', tixvia='ThunderTix',
+         meta='A comedy-drama about marriage, memory and long-term love · 7:30 PM, plus a <strong>2:00 PM matinee on Saturday, February 13</strong> (two shows that day) · $30 per person', price='$30 per person', tix=THUNDERTIX + '/events/266892', tixvia='ThunderTix',
          blurb=['<strong>Two people, one cottage, fifty years.</strong>',
                 "Every year since they were married, Glen and Sandy Golden have been celebrating their wedding anniversary by coming to the same cottage on the lake for an annual weekend of quiet romance. And this year marks a major milestone: 50 years of wedded bliss. Well, mostly bliss&hellip; A week before the play begins, Sandy cancelled their big anniversary party and kicked Glen to the curb. And now, he wants to talk.",
                 'Set over the course of one evening, as well as the past fifty years, the Goldens remember the good, the bad and the ugly of spending half a century together, and grapple with what comes next.',
@@ -171,7 +171,7 @@ EVENTS = [
          long='Thursdays to Saturdays, April 15–17, 22–24 &amp; April 29 – May 1, 2027', time='7:30 PM', title='Lips Together, Teeth Apart',
          presenter='Portal Players Dramatic Society', img='img/season-pass.jpg', thumb='crop c3',
          alt='Lips Together, Teeth Apart artwork: two stacked teacups',
-         meta='7:30 PM · $30 per person, or included in the $79 Season Pass', price='$30 per person · or $79 Season Pass', tix=THUNDERTIX + '/events/271202', tixvia='ThunderTix',
+         meta='7:30 PM · $30 per person', price='$30 per person', tix=THUNDERTIX + '/events/271202', tixvia='ThunderTix',
          blurb=["A gay community on Fire Island provides an unlikely setting for two straight couples, discovered lounging poolside and staring out to sea. Sally, married to Sam, a New Jersey contractor, has inherited the house from her brother, who died of AIDS. Sam's hyperkinetic sister Chloe and her smug, aristocratic husband John have come out for the Fourth of July weekend.",
                 "Through monologues unheard by the others, the characters reveal a desperate sense of individual isolation. The only people these four find more alien are the gay men partying in the houses on either side of them. As they divert themselves from their own mortality with food, cocktails, The New York Times crossword, fireworks, charades and biting jabs at each other and the boys next door, Sally and Sam and John and Chloe find little to celebrate about themselves or their country on its birthday.",
                 '<strong>Written by</strong> Terrence McNally · <strong>Directed by</strong> Diena Tyne', ('<strong>Auditions:</strong> December 7, 8 and 10, 2026, 7 to 9 pm. Email ' + AUD_MAIL + ' to book your audition date and time; details on what to prepare will be sent by email. <a href="get-involved.html#auditions">Audition details →</a>' if AUDITIONS else '<strong>Cast to be announced.</strong> Sign up for our newsletter at the bottom of this page to hear first.'),
@@ -307,7 +307,7 @@ def show_desc(ev):
         d = d[:157].rsplit(' ', 1)[0].rstrip(',.;:') + '…'
     return d
 
-NAV = [('whats-on.html', "What's On"), ('season.html', 'Season Pass'), ('portal-players.html', 'Portal Players'),
+NAV = [('whats-on.html', "What's On"), ('season.html', 'Our Season'), ('portal-players.html', 'Portal Players'),
        ('get-involved.html', 'Get Involved'), ('rentals.html', 'Rentals'), ('visit.html', 'Visit')]
 
 # ------------------------------------------------------------------ extra css for inner pages
@@ -1119,19 +1119,19 @@ def events_block(head_html):
 
 SEASON_BLOCK = f'''<section class="season" id="season">
   <div class="wrap">
-    <div class="eyebrow">Portal Players Presents · 2026–27 Season Pass</div>
+    <div class="eyebrow">Portal Players Presents · 2026–27 Season</div>
     <h2>Three shows. One great season.</h2>
-    <p class="lead">Your neighbours, on our own stage. The Season Pass gets you into one performance of each Portal Players production this year.</p>
+    <p class="lead">Your neighbours, on our own stage: three productions made by Alberni Valley volunteers this season.</p>
     <div class="trio">
-      <a class="play" href="show-pen-pals.html" style="text-decoration:none"><div class="art"><img src="img/pen-pals.jpg" alt="Pen Pals Canadian premiere poster" style="width:100%;height:100%;margin:0;object-fit:cover;object-position:top"></div><h3>Pen Pals</h3><p>Canadian premiere · November 13 – 28, 2026</p></a>
+      <a class="play" href="show-pen-pals.html" style="text-decoration:none"><div class="art"><img src="img/pen-pals.jpg" alt="Pen Pals Canadian premiere poster" style="width:100%;height:100%;margin:0;object-fit:cover;object-position:top"></div><h3>Pen Pals</h3><p>Canadian premiere · November 13 – 28, 2026 · Thank you for coming!</p></a>
       <a class="play c2" href="show-golden-anniversaries.html" style="text-decoration:none"><div class="art"><img src="img/season-pass.jpg" alt="The Golden Anniversaries artwork: a cake topped with a gold 50"></div><h3>The Golden Anniversaries</h3><p>February 4 – 20, 2027 · 2:00 PM matinee Saturday, February 13</p></a>
       <a class="play c3" href="show-lips-together-teeth-apart.html" style="text-decoration:none"><div class="art"><img src="img/season-pass.jpg" alt="Lips Together, Teeth Apart artwork: two stacked teacups"></div><h3>Lips Together, Teeth Apart</h3><p>April 15 – May 1, 2027</p></a>
     </div>
     <div class="stub">
-      <div class="price"><span>Season Pass</span><strong>$79</strong></div>
+      <div class="price"><span>Tickets</span><strong>$30</strong></div>
       <div class="terms">
-        <p>One performance of each production. Buy your season now and choose your dates and seats later.</p>
-        <div class="actions"><a class="btn btn-solid" href="{SEASON_URL}">Buy the Season Pass</a><a class="btn btn-line" href="tickets.html">Single show tickets</a></div>
+        <p>Per person, per production. Tickets for <em>The Golden Anniversaries</em> and <em>Lips Together, Teeth Apart</em> are on sale now.</p>
+        <div class="actions"><a class="btn btn-solid" href="show-golden-anniversaries.html">The Golden Anniversaries</a><a class="btn btn-line" href="show-lips-together-teeth-apart.html">Lips Together, Teeth Apart</a></div>
       </div>
     </div>
   </div>
@@ -1299,7 +1299,7 @@ def build_home():
       <p class="lede">This historic former movie theatre is now home of the performing arts, owned and operated by <strong>Portal Players Dramatic Society</strong>. Our team of volunteers produce and perform plays and musicals at The Capitol Theatre. When we're not on stage with our own productions, doors are open to touring acts, concerts and local events.</p>
       <div class="ctas">
         <a class="btn btn-amber" href="whats-on.html">See what's on</a>
-        <a class="btn btn-ghost" href="season.html">Get season tickets to our productions</a>
+        <a class="btn btn-ghost" href="season.html">See our 2026–27 season</a>
       </div>
     </div>
 {ticket}
@@ -1421,7 +1421,7 @@ def build_shows():
         tix_href = ev['tix']
         btn_text = 'Buy tickets'
         via = f'<small>Secure checkout via {ev["tixvia"]}</small>' if ev['tixvia'] else ''
-        extra_btn = f'<a class="btn btn-ghost" href="{SEASON_URL}">Or get the $79 Season Pass</a>' if pp and ev.get('season', True) else ''
+        extra_btn = ''
         tag_html = tag(ev['kind'])
         by = ev.get('by') or 'A Portal Players Dramatic Society production' if pp else f'Presented by {ev["presenter"]}'
         age = f'<p><strong>Age:</strong> {ev["age"]}</p>' if ev['age'] else ''
@@ -1441,7 +1441,7 @@ def build_shows():
         others = [e for e in UPCOMING if e is not ev and e['start_d'] >= ev['start_d']][:3] or [e for e in UPCOMING if e is not ev][:3]
         more = '\n'.join(event_row(e) for e in others)
         crew = ('<p class="crew-link"><strong>Urgent, volunteers needed:</strong> <em>Christmas Crisis at the Capitol</em> needs a props person and someone to work backstage. Please contact Liane at <a href="mailto:fitz@shaw.ca?subject=Christmas%20Crisis%20volunteer%20(props%20%2F%20backstage)">fitz@shaw.ca</a>.</p>' if ev['slug']=='christmas-crisis' and CREW_CALL else '')
-        host_note = ('' if ev.get('season', True) else '<div class="note">This production is not part of the Season Pass.</div>') if pp else '<div class="note">This is a visiting show booked into The Capitol Theatre. Tickets, pricing and refunds are handled by the presenter. Every ticket helps Portal Players keep this historic 1936 theatre open.</div>'
+        host_note = '' if pp else '<div class="note">This is a visiting show booked into The Capitol Theatre. Tickets, pricing and refunds are handled by the presenter. Every ticket helps Portal Players keep this historic 1936 theatre open.</div>'
         body = f'''<section class="show-hero">
   <div class="wrap">
     <div class="poster">{poster}</div>
@@ -1485,35 +1485,27 @@ def build_shows():
              image=ev.get('share', ev['img']), jsonld=event_ld(ev))
 
 def build_season():
-    body = page_head('Portal Players Presents', '2026–27 Season Pass', 'Three productions made by Alberni Valley volunteers, on our own stage. One pass, $79.', [(None, 'Season Pass')])
+    body = page_head('Portal Players Presents', 'Our 2026–27 Season', 'Three productions made by Alberni Valley volunteers, on our own stage.', [(None, 'Our Season')])
     body += '\n' + SEASON_BLOCK + f'''
 <section class="block">
   <div class="wrap layout">
     <div class="main prose">
-      <h2>How the Season Pass works</h2>
-      <ul>
-        <li><strong>$79</strong> gets you into one performance of each of the three productions, a saving of $11 over three $30 single tickets.</li>
-        <li>Buy now and <strong>choose your dates and seats later</strong>.</li>
-        <li>Passes are sold online through ThunderTix, and at the box office when it opens.</li>
-        <li><strong>Coming to Pen Pals?</strong> Buy the whole season before the show, or at the box office when it opens, and you're covered for all three productions.</li>
-      </ul>
-      <h2>Prefer single tickets?</h2>
-      <p>Single tickets are <strong>$30 per person, per production</strong>, and every performance starts at <strong>7:30 PM</strong>. <strong>Single tickets are on sale now.</strong> See <a href="tickets.html">Tickets</a> for all the ways to buy.</p>
+      <h2>Tickets</h2>
+      <p>Tickets are <strong>$30 per person, per production</strong>, and evening performances start at <strong>7:30 PM</strong>. <em>The Golden Anniversaries</em> adds a 2:00 PM matinee on Saturday, February 13. See <a href="tickets.html">Tickets</a> for all the ways to buy.</p>
       <h2>How our season is chosen</h2>
       <p>Portal Players plans each season about a year ahead. Production proposals are reviewed every February for the following season. Want to direct or pitch a show? <a href="get-involved.html#propose">Find out how</a>.</p>
     </div>
     <aside class="stack">
-      <div class="box"><h3>Season Pass</h3><p style="font-family:var(--marquee);font-weight:900;font-size:56px;color:var(--red);line-height:1">$79</p><p>One performance of each production.</p><a class="btn btn-solid" href="{SEASON_URL}">Buy the Season Pass</a></div>
       {VISIT_BOX}
     </aside>
   </div>
 </section>'''
-    page('season.html', 'Season Pass · Portal Players, Port Alberni', 'Portal Players’ 2026–27 Season Pass: Pen Pals, The Golden Anniversaries and Lips Together, Teeth Apart at The Capitol Theatre, Port Alberni. Three shows for $79.', 'season.html', body, image='img/season-pass.jpg')
+    page('season.html', 'Our 2026–27 Season · Portal Players, Port Alberni', 'Portal Players’ 2026–27 season at The Capitol Theatre, Port Alberni: Pen Pals, The Golden Anniversaries and Lips Together, Teeth Apart.', 'season.html', body, image='img/season-pass.jpg')
 
 def build_tickets():
     rows = ''
     for ev in UPCOMING:
-        where = ev.get('nt_where', 'By donation at the door') if ev.get('no_tix') else ('Season Pass or single tickets' if ev.get('season', True) else 'Single tickets') if ev['kind'] == 'pp' else ev['tixvia'] or 'Presenter'
+        where = ev.get('nt_where', 'By donation at the door') if ev.get('no_tix') else 'Single tickets' if ev['kind'] == 'pp' else ev['tixvia'] or 'Presenter'
         href = ev['tix'] or f'show-{ev["slug"]}.html'
         rows += f'<tr><td><b>{ev["title"]}</b><br><span style="font-size:15px;color:var(--ink-2)">{ev["long"]}</span></td><td>{"Portal Players" if ev["kind"]=="pp" else "Visiting show"}</td><td>{where}</td><td><a href="{href}">{'Buy →' if ev['tix'] else 'Details →' if ev.get('no_tix') else 'Coming soon →'}</a></td></tr>'
     body = page_head('Box office', 'Tickets', 'Our own productions are sold by Portal Players. Visiting shows are sold by each presenter. Here is where to buy every show.', [(None, 'Tickets')])
@@ -1522,7 +1514,7 @@ def build_tickets():
   <div class="wrap layout">
     <div class="main">
       <div class="cards two">
-        <div class="box"><span class="tag tag-pp">Portal Players Presents</span><h3>Season Pass $79, or $30 per person per show</h3><p>The pass covers one performance of each of our three season productions; choose dates and seats later. Single tickets for those shows are $30 per person, per production, and all start at 7:30 PM. <em>Christmas Crisis at the Capitol</em> is not part of the Season Pass.</p><a class="btn btn-solid" href="{SEASON_URL}">Buy the Season Pass</a></div>
+        <div class="box"><span class="tag tag-pp">Portal Players Presents</span><h3>Our own productions</h3><p>Tickets for our season productions are $30 per person, per production, with evening shows at 7:30 PM. <em>Christmas Crisis at the Capitol</em> is $20 for adults and $10 for children. Buy online through ThunderTix or at the box office.</p><a class="btn btn-solid" href="season.html">See our season</a></div>
         <div class="box"><span class="tag tag-live">Live at the Capitol</span><h3>Visiting shows</h3><p>Concerts, comedy and touring acts sell tickets through their own ticket sites. Prices and policies are set by the presenter.</p><a class="btn btn-line" href="whats-on.html">Browse visiting shows</a></div>
       </div>
       <h2 style="font-size:34px;margin:52px 0 18px">Every show, where to buy</h2>
@@ -1530,12 +1522,12 @@ def build_tickets():
         <thead><tr><th scope="col">Show</th><th scope="col">Type</th><th scope="col">Sold by</th><th scope="col">Buy</th></tr></thead>
         <tbody>{rows}</tbody>
       </table></div>
-      <div class="note">At the door: the box office opens one hour before every Portal Players production and takes cash, debit, Mastercard and Visa. Season Passes are also available there. For visiting shows, check the presenter's ticket site for door times.</div>
+      <div class="note">At the door: the box office opens one hour before every Portal Players production and takes cash, debit, Mastercard and Visa. For visiting shows, check the presenter's ticket site for door times.</div>
     </div>
     <aside class="stack">{VISIT_BOX}</aside>
   </div>
 </section>'''
-    page('tickets.html', 'Tickets · The Capitol Theatre, Port Alberni', 'How to buy tickets for every show at The Capitol Theatre in Port Alberni: Portal Players productions, the $79 Season Pass, and visiting concerts and comedy.', 'tickets.html', body)
+    page('tickets.html', 'Tickets · The Capitol Theatre, Port Alberni', 'How to buy tickets for every show at The Capitol Theatre in Port Alberni: Portal Players productions and visiting concerts and comedy.', 'tickets.html', body)
 
 VOTY = [
     ('2006', 'Pam Aspinall'), ('2007', 'Bob Mayr'), ('2008', 'Doreen Anderson'), ('2009', 'Mary Ann Naesgaard'),
