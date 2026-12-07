@@ -1623,20 +1623,7 @@ def build_membership():
     page('membership.html', 'Membership · Portal Players, Port Alberni', 'Join Portal Players Dramatic Society in Port Alberni for $10 a year, or $20 for a family. Act, crew, volunteer and vote at the AGM of the Alberni Valley’s theatre company.', 'portal-players.html', body)
 
 # Current call for volunteers (set CREW_CALL = '' when filled)
-CREW_CALL = '''<div class="crew-call" id="crew-call">
-  <a class="crew-poster" href="show-christmas-crisis.html" title="About Christmas Crisis at the Capitol"><img src="img/christmas-crisis-poster-b.jpg" alt="Christmas Crisis at the Capitol poster: carollers outside the Capitol Theatre" loading="lazy"></a>
-  <div class="crew-text">
-    <div class="eyebrow" style="color:var(--red)">Urgent · volunteers needed</div>
-    <h3><em>Christmas Crisis at the Capitol</em> needs a props person and backstage help</h3>
-    <p>Our family Christmas show needs two more volunteers to make the magic happen:</p>
-    <ul>
-      <li><strong>Props person</strong></li>
-      <li><strong>Backstage crew</strong></li>
-    </ul>
-    <p>The show runs December 11, 12, 13, 18, 19 and 20, 2026.</p>
-    <p><strong>Can you help?</strong> Please contact Liane at <a href="mailto:fitz@shaw.ca?subject=Christmas%20Crisis%20volunteer%20(props%20%2F%20backstage)">fitz@shaw.ca</a>.</p>
-  </div>
-</div>'''   # set CREW_CALL = '' when filled
+CREW_CALL = ''   # Christmas Crisis crew call filled (Dec 7, 2026); previous text is in git history
 
 # Photos with Santa decorating call: shown on the home page under the hero until the decorating day has passed
 SANTA_CALL = _dt.date.today() <= _dt.date(2026, 12, 6)
