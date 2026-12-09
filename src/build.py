@@ -376,7 +376,7 @@ EXTRA_CSS = r"""
 @media (max-width:800px){.pv-grid{grid-template-columns:1fr;gap:20px}.pv-frame{order:-1}}
 .santa-feature{padding:28px 0 8px}
 .nb-gift{padding:28px 0 8px}
-.sf-video{max-width:760px;margin:22px auto 0}
+.sf-video{max-width:760px;margin:0 auto 26px}
 .sf-video .eyebrow{text-align:center;margin-bottom:8px}
 .sf-video .pv-frame{box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .nbg-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:center;background:#1e5631;color:#f4ece0;border-radius:6px;padding:32px 40px;box-shadow:inset 0 0 0 3px #e8b44a,inset 0 0 0 7px #1e5631,inset 0 0 0 8px rgba(232,180,74,.5)}
@@ -1428,7 +1428,7 @@ def build_shows():
         tag_html = tag(ev['kind'])
         by = ev.get('by') or 'A Portal Players Dramatic Society production' if pp else f'Presented by {ev["presenter"]}'
         age = f'<p><strong>Age:</strong> {ev["age"]}</p>' if ev['age'] else ''
-        blurb = ''.join(f'<p>{b if not b.startswith("[") else "<span class=ph>"+b+"</span>"}</p>' for b in ev['blurb']) + ev.get('extra_html', '')
+        blurb = ev.get('extra_html', '') + ''.join(f'<p>{b if not b.startswith("[") else "<span class=ph>"+b+"</span>"}</p>' for b in ev['blurb'])
         ended = ev['end_d'] < TODAY
         perf_html = ''
         if ev['perf_d']:
@@ -1736,6 +1736,7 @@ NOTEBOOK_GIFT = ('''<section class="nb-gift" aria-label="Capitol Theatre noteboo
 </section>''' if _dt.date.today() <= _dt.date(2026, 12, 25) else '')
 
 SANTA_FEATURE = ('''<section class="santa-feature" aria-label="Photos with Santa">
+  <div class="wrap"><div class="sf-video"><div class="eyebrow">Watch</div><div class="pv-frame"><iframe src="https://www.youtube-nocookie.com/embed/rvhcwTzpJag?rel=0&amp;playsinline=1&amp;modestbranding=1" title="Photos with Santa at the Capitol video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></div>
   <div class="wrap"><div class="sf-card">
     ''' + SF_LIGHTS + '''
     <div class="sf-text">
@@ -1748,7 +1749,6 @@ SANTA_FEATURE = ('''<section class="santa-feature" aria-label="Photos with Santa
     </div>
     <a class="sf-photo" href="img/santa-photos-2026-650.jpg" target="_blank" title="Open the full Photos with Santa poster"><img src="img/santa-photos-2026-crop.jpg" alt="Santa in a gold armchair beside a Christmas tree, with a smiling child on his knee" width="864" height="618" loading="lazy"></a>
   </div></div>
-  <div class="wrap"><div class="sf-video"><div class="eyebrow">Watch</div><div class="pv-frame"><iframe src="https://www.youtube-nocookie.com/embed/rvhcwTzpJag?rel=0&amp;playsinline=1&amp;modestbranding=1" title="Photos with Santa at the Capitol video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></div>
 </section>''' if _dt.date.today() <= _dt.date(2026, 12, 20) else '')
 
 CREW_NOTICE = ('''<section class="crew-notice" aria-label="Volunteers needed">
