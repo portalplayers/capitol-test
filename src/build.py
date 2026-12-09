@@ -98,7 +98,7 @@ EVENTS = [
                 '<strong>Come witness the journey of their lifetime. In their own words.</strong>',
                 '<strong>Written by</strong> Michael Griffo · <strong>Directed by</strong> Brent Ronning · <strong>Produced by</strong> Liane Fitzpatrick · <strong>Starring</strong> Katherine Hooton &amp; Alexandra Reynolds',
                 '<em>Pen Pals is presented through special arrangement with Theatrical Rights Worldwide.</em>'], age=''),
-    dict(slug='christmas-crisis', start='2026-12-11', end='2026-12-20', season=False,
+    dict(slug='christmas-crisis', extra_html='<div class="sf-video"><div class="pv-frame"><iframe src="https://www.youtube-nocookie.com/embed/WGq32LUJ4sM?rel=0&amp;playsinline=1&amp;modestbranding=1" title="Christmas Crisis at the Capitol video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div>', start='2026-12-11', end='2026-12-20', season=False,
          perfs=['2026-12-11', '2026-12-12', '2026-12-13', '2026-12-18', '2026-12-19', '2026-12-20'],
          kind='pp', mon='Dec', day='11', range='to Dec 20',
          long='December 11, 12, 13, 18, 19 &amp; 20, 2026', time='7:00 PM (box office opens 6:00 PM)', title='Christmas Crisis at the Capitol',

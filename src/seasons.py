@@ -4924,3 +4924,9 @@ if _ppdt.date.today() > _ppdt.date(2026, 11, 28):
         'photos': [('pen-pals-2026-donation', 'Alberni Valley Breast Connections receives a $1,350 donation from Portal Players Dramatic Society after the <em>Pen Pals</em> opening night fundraiser on November 13. Left to right: <em>Pen Pals</em> director Brent Ronning, AVBC Vice Chair Leslie Fox, AVBC Chair Carrie Nahorney and PPDS President Liane Fitzpatrick.')],
         'hero': ('pen-pals-2026-team', 'The <em>Pen Pals</em> production team enjoying a light moment on the set. Back row, left to right: Joshua Zado, Marina Connah, August Prendergast, Ojas Cats. Front row: Mary-Ann McGrath, Diena Tyne and Janet Deakin.'),
     })
+
+# Christmas Crisis at the Capitol (December 2026): promo video joins the History listing once the run has closed
+if _ppdt.date.today() > _ppdt.date(2026, 12, 20):
+    ARCHIVE.setdefault(('2026–27', 'Christmas Crisis at the Capitol'), {}).update({
+        'videos': [('<em>Christmas Crisis at the Capitol</em> promotional video', '', 'https://www.youtube.com/watch?v=WGq32LUJ4sM')],
+    })
