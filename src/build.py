@@ -325,6 +325,9 @@ EXTRA_CSS = r"""
 @media (max-width:1000px){.ccm-grid{grid-template-columns:260px minmax(0,1fr)}.ccm-btns{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}
 @media (max-width:520px){.ccm-grid{grid-template-columns:1fr}.ccm-img{max-width:320px}}
 .ccc-full{background:radial-gradient(ellipse at 25% 20%,#1d3266 0%,#13213f 55%,#0b1328 100%);color:#f4ece0;padding:48px 0;border-top:4px solid #e8b44a;border-bottom:4px solid #e8b44a}
+.ccf-video{max-width:860px;margin:0 auto 40px}
+.ccf-video .eyebrow{color:#e8b44a;text-align:center;margin-bottom:10px}
+.ccf-video .pv-frame{border:3px solid #e8b44a}
 .ccf-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
 .ccf-img{display:block;line-height:0;box-shadow:0 10px 30px rgba(0,0,0,.5);border:3px solid #e8b44a}
 .ccf-img img{width:100%;height:auto;display:block}
@@ -1664,6 +1667,7 @@ def ccc_promo():
   </div>
 </section>'''
     return f'''<section class="ccc-full" aria-label="Christmas Crisis at the Capitol">
+  <div class="wrap"><div class="ccf-video"><div class="eyebrow">Watch</div><div class="pv-frame"><iframe src="https://www.youtube-nocookie.com/embed/WGq32LUJ4sM?rel=0&amp;playsinline=1&amp;modestbranding=1" title="Christmas Crisis at the Capitol video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></div>
   <div class="wrap ccf-grid">
     <a class="ccf-img" href="{ev.get('poster_link', ev['img'])}" target="_blank" title="Open the poster larger"><img src="{ev['img']}" alt="{E(ev['alt'])}" width="1192" height="671"></a>
     <div class="ccf-text">

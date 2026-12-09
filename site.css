@@ -261,6 +261,9 @@ footer a[style]{color:var(--amber)!important}
 @media (max-width:1000px){.ccm-grid{grid-template-columns:260px minmax(0,1fr)}.ccm-btns{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}
 @media (max-width:520px){.ccm-grid{grid-template-columns:1fr}.ccm-img{max-width:320px}}
 .ccc-full{background:radial-gradient(ellipse at 25% 20%,#1d3266 0%,#13213f 55%,#0b1328 100%);color:#f4ece0;padding:48px 0;border-top:4px solid #e8b44a;border-bottom:4px solid #e8b44a}
+.ccf-video{max-width:860px;margin:0 auto 40px}
+.ccf-video .eyebrow{color:#e8b44a;text-align:center;margin-bottom:10px}
+.ccf-video .pv-frame{border:3px solid #e8b44a}
 .ccf-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:center}
 .ccf-img{display:block;line-height:0;box-shadow:0 10px 30px rgba(0,0,0,.5);border:3px solid #e8b44a}
 .ccf-img img{width:100%;height:auto;display:block}
