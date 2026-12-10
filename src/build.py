@@ -1614,7 +1614,7 @@ def build_membership():
         <li><strong>Lead the society.</strong> Members can run for the board of directors or executive committee.</li>
         <li><strong>Hear it first.</strong> Auditions, workshops and calls for volunteers.</li>
       </ul>
-      <div class="note">To vote at the AGM, or to run for the board or executive committee, you must have paid your dues and been a member in good standing for 30 days before the meeting.</div>
+      <div class="note">To vote at the AGM you must be a member in good standing. To run for the board, you must have been a member in good standing for 180 days before the meeting.</div>
       <h2>Life members</h2>
       <p>Portal Players honours these life members for their outstanding service to the society:</p>
       <ul style="columns:2;column-gap:32px"><li>Cindy Solda</li><li>Elliot Drew</li><li>Peter Wienold</li><li>Brent Ronning</li><li>Hannele Talkio</li><li>Diena Tyne</li><li>Teresa Drew</li></ul>
@@ -2285,7 +2285,7 @@ def build_board():
       <h2>Committees &amp; representatives</h2>
       <div class="table-box"><table class="people"><tbody>{tr(comm)}</tbody></table></div>
       <h2>Annual General Meeting</h2>
-      <p>The next AGM will be held in <strong>September 2027</strong> at The Capitol Theatre. The date will be announced to members. To vote or stand for election, you must be a <a href="membership.html">member</a> in good standing for 30 days before the meeting.</p>
+      <p>The next AGM will be held in <strong>September 2027</strong> at The Capitol Theatre. The date will be announced to members. To vote, you must be a <a href="membership.html">member</a> in good standing. To stand for election, you must have been a member in good standing for 180 days before the meeting (bylaws, section H).</p>
       <h2>Constitution &amp; bylaws</h2>
       <ul class="docs">
         <li><div><b>PPDS Constitution</b><span>For transition to the new Societies Act, September 2018</span></div><a href="docs/ppds-constitution-2018.pdf" target="_blank">View PDF →</a></li>
