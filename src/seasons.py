@@ -4925,8 +4925,9 @@ if _ppdt.date.today() > _ppdt.date(2026, 11, 28):
         'hero': ('pen-pals-2026-team', 'The <em>Pen Pals</em> production team enjoying a light moment on the set. Back row, left to right: Joshua Zado, Marina Connah, August Prendergast, Ojas Cats. Front row: Mary-Ann McGrath, Diena Tyne and Janet Deakin.'),
     })
 
-# Christmas Crisis at the Capitol (December 2026): promo video joins the History listing once the run has closed
+# Christmas Crisis at the Capitol (December 2026): both videos join the History listing once the run has closed
 if _ppdt.date.today() > _ppdt.date(2026, 12, 20):
     ARCHIVE.setdefault(('2026–27', 'Christmas Crisis at the Capitol'), {}).update({
-        'videos': [('<em>Christmas Crisis at the Capitol</em> promotional video', '', 'https://www.youtube.com/watch?v=WGq32LUJ4sM')],
+        'videos': [('<em>Christmas Crisis at the Capitol</em> video', '', 'https://www.youtube.com/watch?v=NEW0hRT1OXc'),
+                   ('<em>Christmas Crisis at the Capitol</em> promotional video', '', 'https://www.youtube.com/watch?v=WGq32LUJ4sM')],
     })
