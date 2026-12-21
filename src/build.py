@@ -53,7 +53,7 @@ GCAL_URL = 'https://www.google.com/calendar/embed?src=dvpj1nslv2p13dk1gnjc5aslg8
 MAP_URL = 'https://www.google.com/maps/search/?api=1&query=4904+Argyle+Street+Port+Alberni+BC'
 
 # Current audition call (set AUDITIONS = False when they're over)
-AUDITIONS = True
+AUDITIONS = False
 AUD_MAIL = '<a href="mailto:dienatyne@gmail.com?subject=Audition%20booking%3A%20Lips%20Together%2C%20Teeth%20Apart">dienatyne@gmail.com</a>'
 
 EVENTS = [
@@ -127,7 +127,7 @@ EVENTS = [
     dict(slug='golden-anniversaries', price_num='30', start='2027-02-04', end='2027-02-20',
          perfs=['2027-02-04', '2027-02-05', '2027-02-11', '2027-02-12', '2027-02-13 14:00', '2027-02-13', '2027-02-18', '2027-02-19', '2027-02-20'], kind='pp', mon='Feb', day='4', range='to Feb 20',
          long='February 4, 5, 11, 12, 13, 18, 19 &amp; 20, 2027', long_html='February 4, 5, 11, 12, <span class="t-mat">13 (matinee &amp; evening)</span>, 18, 19 &amp; 20, 2027', time='7:30 PM evenings<span class="t-note">Saturday, February 13:<br>2:00 PM matinee <em>and</em> 7:30 PM evening</span>', title='The Golden Anniversaries',
-         presenter='Portal Players Dramatic Society', img='img/season-pass.jpg', thumb='crop c2',
+         presenter='Portal Players Dramatic Society', img='img/season-pass.jpg', thumb='crop c2', hero_img='img/golden-anniversaries.jpg',
          alt='The Golden Anniversaries artwork: a cake topped with a gold 50',
          meta='A comedy-drama about marriage, memory and long-term love · 7:30 PM, plus a <strong>2:00 PM matinee on Saturday, February 13</strong> (two shows that day) · $30 per person', price='$30 per person', tix=THUNDERTIX + '/events/266892', tixvia='ThunderTix',
          blurb=['<strong>Two people, one cottage, fifty years.</strong>',
@@ -501,6 +501,7 @@ footer a.soc-link{display:flex;align-items:center;gap:8px}
 footer a.soc-link:hover .soc{opacity:1}
 /* centre the hero "Next on stage" ticket when it drops below the text */
 @media (max-width:960px){.hero-c .ticket{margin-left:auto;margin-right:auto}}
+.ticket img.full{aspect-ratio:auto;height:auto}  /* a hero image already cut to size: show it whole */
 /* phones held sideways: keep the pinned bar slim */
 @media (max-height:500px) and (orientation:landscape){
   nav.sticky-nav ul{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 8px;scrollbar-width:none}
@@ -1286,7 +1287,7 @@ def build_home():
         ticket = f'''    <div class="ticket">
       <div class="top-part">
         <div class="lbl">{lbl}</div>
-        <img src="{nxt.get('list_img', nxt['img'])}" alt="{E(nxt['alt'])}">
+        <img src="{nxt.get('hero_img') or nxt.get('list_img', nxt['img'])}"{' class="full"' if nxt.get('hero_img') else ''} alt="{E(nxt['alt'])}">
       </div>
       <div class="bottom-part">
         <div class="d"><small>{mon.upper()}</small>{day}</div>
