@@ -1722,7 +1722,7 @@ SF_LIGHTS = ('<div class="sf-lights" aria-hidden="true">' + ''.join(
     f'<div class="sf-strip sf-{side}">' + '<i></i>' * n + '</div>' for side, n in (('top', 22), ('bottom', 22), ('left', 8), ('right', 8))) + '</div>')
 
 # Photos with Santa feature story: home page, under the decorating call, until the last Santa day
-# Holiday push for the fundraising notebooks: home page, until Christmas Day
+# Holiday push for the fundraising notebooks: home page (ended early, December 20)
 NOTEBOOK_GIFT = ('''<section class="nb-gift" aria-label="Capitol Theatre notebooks: a stocking stuffer">
   <div class="wrap"><div class="nbg-card">
     <a class="nbg-cover" href="https://geni.us/CapitolTheatreState1" title="Order the small notebook"><img src="img/notebook-cover.jpg" alt="The Capitol Theatre Lined Notebook cover, showing the theatre on opening day in 1936" width="1224" height="1584" loading="lazy"></a>
@@ -1738,7 +1738,7 @@ NOTEBOOK_GIFT = ('''<section class="nb-gift" aria-label="Capitol Theatre noteboo
       <p class="nbg-note">Order online through Amazon. Order early to make sure it arrives in time for Christmas.</p>
     </div>
   </div></div>
-</section>''' if _dt.date.today() <= _dt.date(2026, 12, 25) else '')
+</section>''' if _dt.date.today() <= _dt.date(2026, 12, 20) else '')
 
 SANTA_FEATURE = ('''<section class="santa-feature" aria-label="Photos with Santa">
   <div class="wrap"><div class="sf-video"><div class="eyebrow">Watch</div><div class="pv-frame"><iframe src="https://www.youtube-nocookie.com/embed/rvhcwTzpJag?rel=0&amp;playsinline=1&amp;modestbranding=1" title="Photos with Santa at the Capitol video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></div>
