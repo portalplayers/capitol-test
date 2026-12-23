@@ -45,6 +45,7 @@ def sponsor_logo(sp, cls='sp-logo'):
 
 SEASON_URL = THUNDERTIX + '/packages'
 MEMBER_URL = THUNDERTIX + '/memberships/89'
+GIFT_URL = THUNDERTIX + '/gift_certificates'
 # Mailchimp signup form (same list as the old WordPress site's embedded form)
 NEWS_URL = 'https://atthecapitol.us11.list-manage.com/subscribe/post?u=fc77e98ede9555f232ab4d968&amp;id=cce2b8cf41&amp;f_id=00a42fe0f0'
 # Mailchimp's anti-spam field: must stay empty and hidden from people
@@ -1534,6 +1535,7 @@ def build_tickets():
         <div class="box"><span class="tag tag-pp">Portal Players Presents</span><h3>Our own productions</h3><p>Tickets for our season productions are $30 per person, per production, with evening shows at 7:30 PM. <em>Christmas Crisis at the Capitol</em> is $20 for adults and $10 for children. Buy online through ThunderTix or at the box office.</p><a class="btn btn-solid" href="season.html">See our season</a></div>
         <div class="box"><span class="tag tag-live">Live at the Capitol</span><h3>Visiting shows</h3><p>Concerts, comedy and touring acts sell tickets through their own ticket sites. Prices and policies are set by the presenter.</p><a class="btn btn-line" href="whats-on.html">Browse visiting shows</a></div>
       </div>
+      <div class="box" id="gift-certificates" style="margin-top:22px"><span class="tag tag-pp">Portal Players Presents</span><h3>Gift certificates</h3><p>Give someone a night at the theatre and let them pick the play. Choose $25, $50, $100, $200, $500 or an amount of your own, add a personal message, and we can email it straight to the lucky recipient. Good for tickets to any Portal Players production at The Capitol. Visiting shows and concession are not included.</p><a class="btn btn-solid" href="{GIFT_URL}">Buy a gift certificate</a></div>
       <h2 style="font-size:34px;margin:52px 0 18px">Every show, where to buy</h2>
       <div class="table-box"><table class="people">
         <thead><tr><th scope="col">Show</th><th scope="col">Type</th><th scope="col">Sold by</th><th scope="col">Buy</th></tr></thead>
