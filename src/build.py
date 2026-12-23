@@ -323,6 +323,20 @@ NAV = [('whats-on.html', "What's On"), ('season.html', 'Our Season'), ('portal-p
 
 # ------------------------------------------------------------------ extra css for inner pages
 EXTRA_CSS = r"""
+.gift-c{background:var(--red);color:#fff;padding:44px 0}
+.gift-c .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px 44px;align-items:center}
+.gift-c .eyebrow{color:#F3D9A4}
+.gift-c h2{color:#fff;font-size:clamp(32px,4vw,46px);line-height:1.08;margin:8px 0 12px;text-wrap:balance}
+.gift-c p{margin:0;font-size:18px;max-width:600px}
+.gift-c .gc-terms{margin-top:10px;font-size:16px;font-weight:600;color:#F9E7C4}
+.gc-card{background:var(--paper);color:var(--ink);padding:9px;border-radius:5px;transform:rotate(-4deg);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.gc-in{border:2px dashed var(--red);border-radius:3px;padding:22px 24px;text-align:center}
+.gc-in span{display:block}
+.gc-in b{display:block;font-family:var(--serif);font-size:26px;line-height:1.1;margin:8px 0}
+.gc-k{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.gc-s{font-size:15px;font-style:italic;color:var(--ink-2)}
+@media (max-width:1000px){.gift-c .wrap{grid-template-columns:auto 1fr}.gift-c .btn{grid-column:2;justify-self:start}}
+@media (max-width:640px){.gift-c .wrap{grid-template-columns:1fr}.gc-card{justify-self:center}.gift-c .btn{grid-column:1;justify-self:stretch}}
 .santa-call{padding:36px 0 8px}
 .ccc-mini{background:#13213f;color:#f4ece0;border-top:4px solid var(--amber);border-bottom:4px solid var(--amber);padding:30px 0}
 .ccm-grid{display:grid;grid-template-columns:380px minmax(0,1fr) auto;gap:32px;align-items:center}
@@ -1254,6 +1268,19 @@ VISIT_BOX = f'''<div class="box dark">
 </div>'''
 
 # ------------------------------------------------------------------ pages
+GIFT_FEATURE = f'''<section class="gift-c" id="gift-certificates" aria-labelledby="gift-h">
+  <div class="wrap">
+    <div class="gc-card" aria-hidden="true"><div class="gc-in"><span class="gc-k">Portal Players</span><b>Gift Certificate</b><span class="gc-s">Admit: someone lovely</span></div></div>
+    <div class="gc-copy">
+      <div class="eyebrow">Portal Players gift certificates</div>
+      <h2 id="gift-h">Give a night at the theatre</h2>
+      <p>You choose the amount, they choose the play. Pick $25 to $500 or an amount of your own, add a personal message, and we can email it straight to the lucky recipient.</p>
+      <p class="gc-terms">Good for tickets to Portal Players' own productions only, not visiting shows or rentals. Concession not included.</p>
+    </div>
+    <a class="btn btn-amber" href="{GIFT_URL}">Buy a gift certificate</a>
+  </div>
+</section>'''
+
 def build_home():
     def _clock(t):
         return (t.strftime('%I:%M %p').lstrip('0')) if t else ''
@@ -1323,6 +1350,7 @@ def build_home():
 {ticket}
   </div>
 </section>
+{GIFT_FEATURE}
 {ccc_promo()}
 {HOME_VIDEO}
 <div class="sp-stick-wrap">
@@ -1535,7 +1563,7 @@ def build_tickets():
         <div class="box"><span class="tag tag-pp">Portal Players Presents</span><h3>Our own productions</h3><p>Tickets for our season productions are $30 per person, per production, with evening shows at 7:30 PM. <em>Christmas Crisis at the Capitol</em> is $20 for adults and $10 for children. Buy online through ThunderTix or at the box office.</p><a class="btn btn-solid" href="season.html">See our season</a></div>
         <div class="box"><span class="tag tag-live">Live at the Capitol</span><h3>Visiting shows</h3><p>Concerts, comedy and touring acts sell tickets through their own ticket sites. Prices and policies are set by the presenter.</p><a class="btn btn-line" href="whats-on.html">Browse visiting shows</a></div>
       </div>
-      <div class="box" id="gift-certificates" style="margin-top:22px"><span class="tag tag-pp">Portal Players Presents</span><h3>Gift certificates</h3><p>Give someone a night at the theatre and let them pick the play. Choose $25, $50, $100, $200, $500 or an amount of your own, add a personal message, and we can email it straight to the lucky recipient. Good for tickets to any Portal Players production at The Capitol. Visiting shows and concession are not included.</p><a class="btn btn-solid" href="{GIFT_URL}">Buy a gift certificate</a></div>
+      <div class="box" id="gift-certificates" style="margin-top:22px"><span class="tag tag-pp">Portal Players Presents</span><h3>Gift certificates</h3><p>Give someone a night at the theatre and let them pick the play. Choose $25, $50, $100, $200, $500 or an amount of your own, add a personal message, and we can email it straight to the lucky recipient. Good for tickets to Portal Players' own productions only, not visiting shows or rentals. Concession not included.</p><a class="btn btn-solid" href="{GIFT_URL}">Buy a gift certificate</a></div>
       <h2 style="font-size:34px;margin:52px 0 18px">Every show, where to buy</h2>
       <div class="table-box"><table class="people">
         <thead><tr><th scope="col">Show</th><th scope="col">Type</th><th scope="col">Sold by</th><th scope="col">Buy</th></tr></thead>

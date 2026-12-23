@@ -248,6 +248,20 @@ footer a[style]{color:var(--amber)!important}
 /* spam trap field on website forms: hidden from people, filled in by bots */
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 
+.gift-c{background:var(--red);color:#fff;padding:44px 0}
+.gift-c .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px 44px;align-items:center}
+.gift-c .eyebrow{color:#F3D9A4}
+.gift-c h2{color:#fff;font-size:clamp(32px,4vw,46px);line-height:1.08;margin:8px 0 12px;text-wrap:balance}
+.gift-c p{margin:0;font-size:18px;max-width:600px}
+.gift-c .gc-terms{margin-top:10px;font-size:16px;font-weight:600;color:#F9E7C4}
+.gc-card{background:var(--paper);color:var(--ink);padding:9px;border-radius:5px;transform:rotate(-4deg);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.gc-in{border:2px dashed var(--red);border-radius:3px;padding:22px 24px;text-align:center}
+.gc-in span{display:block}
+.gc-in b{display:block;font-family:var(--serif);font-size:26px;line-height:1.1;margin:8px 0}
+.gc-k{font-family:var(--display);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.gc-s{font-size:15px;font-style:italic;color:var(--ink-2)}
+@media (max-width:1000px){.gift-c .wrap{grid-template-columns:auto 1fr}.gift-c .btn{grid-column:2;justify-self:start}}
+@media (max-width:640px){.gift-c .wrap{grid-template-columns:1fr}.gc-card{justify-self:center}.gift-c .btn{grid-column:1;justify-self:stretch}}
 .santa-call{padding:36px 0 8px}
 .ccc-mini{background:#13213f;color:#f4ece0;border-top:4px solid var(--amber);border-bottom:4px solid var(--amber);padding:30px 0}
 .ccm-grid{display:grid;grid-template-columns:380px minmax(0,1fr) auto;gap:32px;align-items:center}
