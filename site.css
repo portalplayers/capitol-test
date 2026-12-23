@@ -249,6 +249,7 @@ footer a[style]{color:var(--amber)!important}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 
 .gift-c{background:var(--red);color:#fff;padding:44px 0}
+.gift-c.gc-dark{background:var(--dark)}
 .gift-c .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px 44px;align-items:center}
 .gift-c .eyebrow{color:#F3D9A4}
 .gift-c h2{color:#fff;font-size:clamp(32px,4vw,46px);line-height:1.08;margin:8px 0 12px;text-wrap:balance}

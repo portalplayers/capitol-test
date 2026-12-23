@@ -324,6 +324,7 @@ NAV = [('whats-on.html', "What's On"), ('season.html', 'Our Season'), ('portal-p
 # ------------------------------------------------------------------ extra css for inner pages
 EXTRA_CSS = r"""
 .gift-c{background:var(--red);color:#fff;padding:44px 0}
+.gift-c.gc-dark{background:var(--dark)}
 .gift-c .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px 44px;align-items:center}
 .gift-c .eyebrow{color:#F3D9A4}
 .gift-c h2{color:#fff;font-size:clamp(32px,4vw,46px);line-height:1.08;margin:8px 0 12px;text-wrap:balance}
@@ -1533,7 +1534,7 @@ def build_shows():
 
 def build_season():
     body = page_head('Portal Players Presents', 'Our 2026–27 Season', 'Three productions made by Alberni Valley volunteers, on our own stage.', [(None, 'Our Season')])
-    body += '\n' + SEASON_BLOCK + f'''
+    body += '\n' + SEASON_BLOCK + '\n' + GIFT_FEATURE.replace('class="gift-c"', 'class="gift-c gc-dark"') + f'''
 <section class="block">
   <div class="wrap layout">
     <div class="main prose">
