@@ -1488,6 +1488,7 @@ def build_shows():
         more = '\n'.join(event_row(e) for e in others)
         crew = ('<p class="crew-link"><strong>Urgent, volunteers needed:</strong> <em>Christmas Crisis at the Capitol</em> needs a props person and someone to work backstage. Please contact Liane at <a href="mailto:fitz@shaw.ca?subject=Christmas%20Crisis%20volunteer%20(props%20%2F%20backstage)">fitz@shaw.ca</a>.</p>' if ev['slug']=='christmas-crisis' and CREW_CALL else '')
         host_note = '' if pp else '<div class="note">This is a visiting show booked into The Capitol Theatre. Tickets, pricing and refunds are handled by the presenter. Every ticket helps Portal Players keep this historic 1936 theatre open.</div>'
+        gift = '\n' + GIFT_FEATURE if pp and not ended and not ev.get('no_tix') else ''   # our own upcoming shows only
         body = f'''<section class="show-hero">
   <div class="wrap">
     <div class="poster">{poster}</div>
@@ -1504,7 +1505,7 @@ def build_shows():
       {ctas}
     </div>
   </div>
-</section>
+</section>{gift}
 {video_block(ev, True)}
 <section class="block">
   <div class="wrap layout">
