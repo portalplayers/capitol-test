@@ -4925,6 +4925,29 @@ if _ppdt.date.today() > _ppdt.date(2026, 11, 28):
         'hero': ('pen-pals-2026-team', 'The <em>Pen Pals</em> production team enjoying a light moment on the set. Back row, left to right: Joshua Zado, Marina Connah, August Prendergast, Ojas Cats. Front row: Mary-Ann McGrath, Diena Tyne and Janet Deakin.'),
     })
 
+# Christmas Crisis at the Capitol: cast, production team and notes from the program (December 2026)
+ARCHIVE.setdefault(('2026–27', 'Christmas Crisis at the Capitol'), {}).update({
+    'cast': [
+        ('August Prendergast', 'Grandma Huffy'),
+        ('Sara Curtis', 'Barnaby the Elf'),
+        ('Justice Clark', 'Frosty the Snowman'),
+        ('Caleb Benjamin', 'Sparkle the Elf'),
+        ('Oliver Longman', 'DJ Twinkle'),
+    ],
+    'credits': [
+        ('Writer &amp; director', 'Liane Fitzpatrick'),
+        ('Stage manager &amp; sound operator', 'Avery Johnson'),
+        ('Lighting', 'Ojas Cats'),
+        ('Sound editing', 'Branden Chase'),
+        ('Energy Generator creator &amp; builder', 'Henry Torfs'),
+    ],
+})
+_addnotes(('2026–27', 'Christmas Crisis at the Capitol'), [
+    'A festive sing-along play starring the senior members of Stages Youth Theatre. Liane Fitzpatrick wanted to write a play specifically for this group, who give a lot of extra time to helping with Portal Players productions.',
+    'The audience sang along to twelve songs, with the words to every one printed in the program: “Volume is encouraged. Pitch is optional. Elves are watching.”',
+    'Act 1 songs: Jingle Bells, Santa Claus Is Coming to Town, All I Want for Christmas Is My Two Front Teeth, Deck the Halls, Rudolph the Red-Nosed Reindeer and Jingle Bell Rock. Act 2 songs: Frosty the Snowman, The Little Drummer Boy, White Christmas, Silent Night, Feliz Navidad and We Wish You a Merry Christmas.',
+    'The program saluted Henry Torfs’ Energy Generator as “the hardest-working machine in show business!”',
+])
 # Christmas Crisis at the Capitol (December 2026): both videos join the History listing once the run has closed
 if _ppdt.date.today() > _ppdt.date(2026, 12, 20):
     ARCHIVE.setdefault(('2026–27', 'Christmas Crisis at the Capitol'), {}).update({
