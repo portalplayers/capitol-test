@@ -125,6 +125,20 @@ EVENTS = [
                 '<strong>Saturdays and Sundays, December 12, 13, 19 and 20, from 11:00 AM to 3:00 PM.</strong> No tickets or appointments needed; just drop in.',
                 '<strong>Admission is by donation:</strong> pay what you can. <strong>Bring your own camera!</strong>'],
          age='All ages'),
+    dict(slug='snowed-in-comedy-tour', price_num='55', start='2027-01-18', end='2027-01-18', kind='live', mon='Jan', day='18', range='Mon · 7:30 PM',
+         long='Monday, January 18, 2027', time='7:30 PM', title='Snowed In Comedy Tour',
+         presenter='Snowed In Comedy Tour', img='img/snowed-in-comedy-tour.jpg', hero_img='img/snowed-in-comedy-tour.jpg', thumb='',
+         alt='Snowed In Comedy Tour poster: comedians Dan Quinn, Pete Zedlacher, Paul Myrehaug and Erica Sigurdson with microphones on a blue-lit stage',
+         meta='Stand-up from Dan Quinn, Paul Myrehaug, Pete Zedlacher &amp; Erica Sigurdson · 7:30 PM · $55 · Almost sold out',
+         price='$55 · almost sold out', tix='https://www.jumpcomedy.com/e/port-alberni', tixvia='Jump Comedy',
+         blurb=['<strong>The Snowed In Comedy Tour is back, with a brand new show.</strong> Four of Canada&rsquo;s top stand-up comedians share one stage at The Capitol Theatre for one night only.',
+                'Now 18 years old, Snowed In has grown into Canada&rsquo;s biggest comedy tour, and the jokes are new every time around. A Monday in January has never had so much going for it.'],
+         lineup=[
+                 ('img/snowed-in-dan-quinn.jpg', 'Dan Quinn', 'Founder of the tour and winner of the Canadian Comedy Competition at Just for Laughs. Has opened for Russell Peters and Rob Schneider.'),
+                 ('img/snowed-in-paul-myrehaug.jpg', 'Paul Myrehaug', 'Winner of the $25,000 Great Canadian Laugh Off, seen at Just for Laughs and on CBC&rsquo;s <em>The Debaters</em> and <em>Comedy Now</em>.'),
+                 ('img/snowed-in-pete-zedlacher.jpg', 'Pete Zedlacher', 'Six-time Canadian Comedy Award nominee for Best Male Stand-Up, winner of SiriusXM&rsquo;s Top Comic and eight-time Just for Laughs performer.'),
+                 ('img/snowed-in-erica-sigurdson.jpg', 'Erica Sigurdson', 'More than 80 appearances on CBC&rsquo;s <em>The Debaters</em>, plus the Just for Laughs, Winnipeg and Halifax comedy festivals.')],
+         age=''),
     dict(slug='golden-anniversaries', price_num='30', start='2027-02-04', end='2027-02-20',
          perfs=['2027-02-04', '2027-02-05', '2027-02-11', '2027-02-12', '2027-02-13 14:00', '2027-02-13', '2027-02-18', '2027-02-19', '2027-02-20'], kind='pp', mon='Feb', day='4', range='to Feb 20',
          long='February 4, 5, 11, 12, 13, 18, 19 &amp; 20, 2027', long_html='February 4, 5, 11, 12, <span class="t-mat">13 (matinee &amp; evening)</span>, 18, 19 &amp; 20, 2027', time='7:30 PM evenings<span class="t-note">Saturday, February 13:<br>2:00 PM matinee <em>and</em> 7:30 PM evening</span>', title='The Golden Anniversaries',
@@ -323,6 +337,12 @@ NAV = [('whats-on.html', "What's On"), ('season.html', 'Our Season'), ('portal-p
 
 # ------------------------------------------------------------------ extra css for inner pages
 EXTRA_CSS = r"""
+.prose ul.lineup{list-style:none;margin:16px 0 24px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 28px}
+.lineup li{display:flex;gap:16px;align-items:flex-start;margin:0;padding:0}
+.lineup li::before{content:none}
+.lineup img{width:104px;height:104px;flex:none;object-fit:cover;border-radius:2px}
+.lineup p{margin:4px 0 0;font-size:.95em;line-height:1.5}
+@media(max-width:900px){.prose ul.lineup{grid-template-columns:1fr}}
 .gift-c{background:var(--red);color:#fff;padding:44px 0}
 .gift-c.gc-dark{background:var(--dark)}
 .gift-c .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:28px 44px;align-items:center}
@@ -1473,6 +1493,9 @@ def build_shows():
         by = ev.get('by') or 'A Portal Players Dramatic Society production' if pp else f'Presented by {ev["presenter"]}'
         age = f'<p><strong>Age:</strong> {ev["age"]}</p>' if ev['age'] else ''
         blurb = ev.get('extra_html', '') + ''.join(f'<p>{b if not b.startswith("[") else "<span class=ph>"+b+"</span>"}</p>' for b in ev['blurb'])
+        if ev.get('lineup'):   # performer photos and short bios: (image, name, bio)
+            blurb += '<h3>The comedians</h3><ul class="lineup">' + ''.join(
+                f'<li><img src="{im}" alt="{E(n)}" loading="lazy"><div><strong>{n}</strong><p>{b}</p></div></li>' for im, n, b in ev['lineup']) + '</ul>'
         ended = ev['end_d'] < TODAY
         perf_html = ''
         if ev['perf_d']:
