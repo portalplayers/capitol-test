@@ -127,7 +127,7 @@ EVENTS = [
          age='All ages'),
     dict(slug='snowed-in-comedy-tour', price_num='55', start='2027-01-18', end='2027-01-18', kind='live', mon='Jan', day='18', range='Mon · 7:30 PM',
          long='Monday, January 18, 2027', time='7:30 PM', title='Snowed In Comedy Tour',
-         presenter='Snowed In Comedy Tour', img='img/snowed-in-comedy-tour.jpg', hero_img='img/snowed-in-comedy-tour.jpg', thumb='',
+         presenter='Snowed In Comedy Tour', img='img/snowed-in-comedy-tour.jpg', hero_img='img/snowed-in-comedy-tour.jpg', skip_hero=True, thumb='',
          alt='Snowed In Comedy Tour poster: comedians Dan Quinn, Pete Zedlacher, Paul Myrehaug and Erica Sigurdson with microphones on a blue-lit stage',
          meta='Stand-up from Dan Quinn, Paul Myrehaug, Pete Zedlacher &amp; Erica Sigurdson · 7:30 PM · $55 · Almost sold out',
          price='$55 · almost sold out', tix='https://www.jumpcomedy.com/e/port-alberni', tixvia='Jump Comedy',
@@ -1308,10 +1308,11 @@ def build_home():
     def _next_date(e):   # the next performance on or after today
         f = [d for d in e['perf_d'] if d >= TODAY]
         return f[0] if f else max(e['start_d'], TODAY)
-    nxt = min(UPCOMING, key=_next_date) if UPCOMING else None
+    # skip_hero=True on an event keeps it out of the home page ticket
+    nxt = min([e for e in UPCOMING if not e.get('skip_hero')] or UPCOMING, key=_next_date) if UPCOMING else None
     ticket = ''
     if nxt:
-        lbl = 'Next on stage · ' + ('Portal Players presents' if nxt['kind'] == 'pp' else 'Live at the Capitol')
+        lbl = ('Next on stage · ' if nxt is min(UPCOMING, key=_next_date) else 'Coming up · ') + ('Portal Players presents' if nxt['kind'] == 'pp' else 'Live at the Capitol')
         tm = re.sub(r'\s*(evenings)?\s*([(·<].*)?$', '', nxt['time']).strip()
         perfs = [(d, t) for d, t in zip(nxt['perf_d'], nxt['perf_t']) if d >= TODAY]
         also = ''
